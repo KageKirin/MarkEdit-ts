@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small and lightweight Markdown editor that does not store data.">
+  <title>MarkEdit</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <h1>MarkEdit</h1>
+    <span id="status" class="status" role="status" aria-live="polite"></span>
+  </header>
+  <main class="panes">
+    <textarea id="editor" class="pane editor" spellcheck="false"
+      aria-label="Markdown source" placeholder="Type Markdown here…"></textarea>
+    <section class="pane preview-wrap" aria-label="Rendered preview">
+      <article id="preview" class="preview"></article>
+      <aside id="qr" class="qr" aria-label="QR code of this document's URL"></aside>
+    </section>
+  </main>
+</body>
+</html>
