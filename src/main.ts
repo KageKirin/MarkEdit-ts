@@ -1,4 +1,5 @@
 import { decode, encode } from './codec';
+import { renderQr } from './qr';
 import { renderMarkdown } from './render';
 
 const PARAM = 'md';
@@ -16,6 +17,7 @@ Type Markdown on the left; the rendered result appears here.
 const editor = document.querySelector<HTMLTextAreaElement>('#editor')!;
 const preview = document.querySelector<HTMLElement>('#preview')!;
 const status = document.querySelector<HTMLElement>('#status')!;
+const qr = document.querySelector<HTMLElement>('#qr')!;
 
 function setStatus(text: string, isError = false): void {
   status.textContent = text;
@@ -36,6 +38,7 @@ async function syncUrl(): Promise<void> {
   else url.searchParams.delete(PARAM);
   if (mine !== seq) return;
   history.replaceState(null, '', url);
+  renderQr(qr, url.href);
   setStatus(md ? `URL length: ${url.href.length.toLocaleString()} chars` : '');
 }
 
@@ -60,6 +63,7 @@ async function init(): Promise<void> {
     }
   }
   render();
+  renderQr(qr, location.href);
 }
 
 void init();
