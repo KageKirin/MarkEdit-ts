@@ -67,3 +67,7 @@ async function init(): Promise<void> {
 }
 
 void init();
+
+if (__PROD__ && 'serviceWorker' in navigator) {
+  void navigator.serviceWorker.register('./sw.js');
+}
