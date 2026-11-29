@@ -1,0 +1,22 @@
+{
+  "name": "markdown-sharedit",
+  "version": "1.0.0",
+  "description": "A small and lightweight Markdown editor that does not store data.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.sw.json"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dompurify": "^3.4.18",
+    "marked": "^18.2.1",
+    "qrcode-generator": "^2.0.4"
+  }
+}

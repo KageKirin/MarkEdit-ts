@@ -1,0 +1,113 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #656d76;
+  --border: #d0d7de;
+  --panel: #f6f8fa;
+  --accent: #0969da;
+  --error: #cf222e;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --muted: #8d96a0;
+    --border: #30363d;
+    --panel: #161b22;
+    --accent: #4493f8;
+    --error: #f85149;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.4rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.bar h1 { font-size: 1rem; margin: 0; }
+.status { font-size: 0.85rem; color: var(--muted); }
+.status.error { color: var(--error); }
+
+.panes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+}
+.pane { min-height: 0; overflow: auto; }
+
+.editor {
+  resize: none;
+  border: 0;
+  border-right: 1px solid var(--border);
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  tab-size: 4;
+  outline: none;
+}
+
+.preview-wrap { position: relative; overflow: hidden; }
+.preview {
+  height: 100%;
+  overflow: auto;
+  padding: 1rem 1.5rem 240px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.preview img { max-width: 100%; }
+.preview a { color: var(--accent); }
+.preview pre, .preview code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--panel);
+  border-radius: 4px;
+}
+.preview code { padding: 0.1em 0.3em; font-size: 0.9em; }
+.preview pre { padding: 0.8rem; overflow: auto; }
+.preview pre code { padding: 0; }
+.preview blockquote {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 4px solid var(--border);
+  color: var(--muted);
+}
+.preview table { border-collapse: collapse; }
+.preview th, .preview td { border: 1px solid var(--border); padding: 0.3rem 0.6rem; }
+
+/* QR code overlay, pinned to the bottom right of the preview pane. */
+.qr {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  width: 200px;
+  max-width: 200px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+}
+.qr:empty { display: none; }
+.qr svg { display: block; width: 100%; height: auto; }
+.qr .qr-note { margin: 0; font-size: 0.75rem; color: #57606a; text-align: center; }
+
+@media (max-width: 720px) {
+  .panes { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .editor { border-right: 0; border-bottom: 1px solid var(--border); }
+  .qr { width: 140px; }
+}

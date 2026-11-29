@@ -486,9 +486,5 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# Markdown Sharedit build output
+# MarkEdit build output
 dist/
-
-# Local commit artifacts
-*.patch
-BODY.md
